@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 仅作为启动主题；真正的 Material3 主题在 Compose 中实现 -->
+    <style name="Theme.WordMemo" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/ic_launcher_background</item>
+        <item name="android:windowBackground">@color/white</item>
+    </style>
+</resources>

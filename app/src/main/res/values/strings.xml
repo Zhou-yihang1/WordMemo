@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">单词记忆</string>
+    <string name="notification_channel_name">每日学习提醒</string>
+    <string name="notification_channel_desc">在设定时间提醒你复习到期单词</string>
+</resources>
