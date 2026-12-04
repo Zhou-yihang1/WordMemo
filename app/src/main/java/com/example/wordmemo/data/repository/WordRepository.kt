@@ -45,6 +45,11 @@ class WordRepository(
         reviewLogDao.deleteByWordId(id)
     }
 
+    /** 重置该单词的学习进度，使其回到"新词"状态；保留历史复习日志用于统计 */
+    suspend fun resetProgress(wordId: Long) {
+        progressDao.deleteByWordId(wordId)
+    }
+
     // ---------- 今日概览 ----------
     fun observeDueCount(now: Long): Flow<Int> =
         progressDao.observeDueCount(now, WordProgressEntity.STATUS_MASTERED)

@@ -39,4 +39,16 @@ class DetailViewModel(
             onDeleted()
         }
     }
+
+    fun resetProgress(wordId: Long) {
+        viewModelScope.launch {
+            repository.resetProgress(wordId)
+            val detail = repository.getWordDetail(wordId)
+            _state.value = if (detail == null) {
+                DetailUiState(isLoading = false, error = "未找到该单词")
+            } else {
+                DetailUiState(isLoading = false, detail = detail)
+            }
+        }
+    }
 }
