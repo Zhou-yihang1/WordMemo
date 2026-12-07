@@ -21,6 +21,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -118,6 +119,33 @@ fun HomeScreen(
                 StatMiniCard("总词数", uiState.totalWords, Modifier.weight(1f))
                 StatMiniCard("已掌握", uiState.masteredCount, Modifier.weight(1f))
                 StatMiniCard("每日目标", uiState.dailyGoal, Modifier.weight(1f))
+            }
+
+            // 整体掌握率卡片：根据已掌握数 / 总词数实时计算
+            val masteryRate =
+                if (uiState.totalWords > 0)
+                    uiState.masteredCount.toFloat() / uiState.totalWords
+                else 0f
+            Card(Modifier.fillMaxWidth()) {
+                Column(
+                    Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("整体掌握率")
+                        Text(
+                            "${(masteryRate * 100).toInt()}%",
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    LinearProgressIndicator(
+                        progress = masteryRate,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
 
             // 主操作按钮
