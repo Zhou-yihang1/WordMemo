@@ -83,6 +83,16 @@ fun StatsScreen(viewModel: StatsViewModel) {
                         "共 ${state.recentReviewTotal} 次",
                         style = MaterialTheme.typography.bodySmall
                     )
+                    // 近 14 天平均每天的复习次数
+                    val dailyAverage = String.format(
+                        java.util.Locale.US,
+                        "%.1f",
+                        state.recentReviewTotal / 14.0
+                    )
+                    Text(
+                        "日均 $dailyAverage 次",
+                        style = MaterialTheme.typography.bodySmall
+                    )
                     Spacer(Modifier.height(16.dp))
                     Row(
                         Modifier.fillMaxWidth().height(160.dp),
