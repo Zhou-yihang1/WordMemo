@@ -108,6 +108,14 @@ fun HomeScreen(
                         "另有 ${uiState.newAvailable} 个新词可学",
                         color = MaterialTheme.colorScheme.onPrimary
                     )
+                    // 根据待复习数量给出动态学习提示
+                    Spacer(Modifier.height(8.dp))
+                    val tip = when {
+                        uiState.dueCount == 0 -> "今日复习已全部完成，继续保持！"
+                        uiState.dueCount <= 5 -> "任务不多，轻松完成它"
+                        else -> "任务较多，建议分批完成"
+                    }
+                    Text(tip, color = MaterialTheme.colorScheme.onPrimary)
                 }
             }
 
