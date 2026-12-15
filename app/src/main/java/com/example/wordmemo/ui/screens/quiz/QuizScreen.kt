@@ -80,6 +80,15 @@ fun QuizScreen(
                         )
                         Spacer(Modifier.height(8.dp))
                         Text("正确率：$percent%")
+                        // 根据正确率给出成绩评级
+                        val grade = when {
+                            percent >= 90 -> "优秀"
+                            percent >= 75 -> "良好"
+                            percent >= 60 -> "及格"
+                            else -> "继续加油"
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Text("评级：$grade", fontWeight = FontWeight.Bold)
                         Spacer(Modifier.height(24.dp))
                         Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
                             Text("返回首页")
