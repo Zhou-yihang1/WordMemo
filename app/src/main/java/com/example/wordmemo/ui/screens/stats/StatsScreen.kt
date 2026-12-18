@@ -68,9 +68,9 @@ fun StatsScreen(viewModel: StatsViewModel) {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("词库概览", fontWeight = FontWeight.Bold)
-                    DistributionRow("新词", newCount, Gray50)
-                    DistributionRow("学习中", learningCount, Orange40)
-                    DistributionRow("已掌握", state.masteredCount, Green40)
+                    DistributionRow("新词", newCount, state.totalWords, Gray50)
+                    DistributionRow("学习中", learningCount, state.totalWords, Orange40)
+                    DistributionRow("已掌握", state.masteredCount, state.totalWords, Green40)
                 }
             }
 
@@ -139,11 +139,13 @@ fun StatsScreen(viewModel: StatsViewModel) {
 }
 
 @Composable
-private fun DistributionRow(label: String, count: Int, color: androidx.compose.ui.graphics.Color) {
+private fun DistributionRow(label: String, count: Int, total: Int, color: androidx.compose.ui.graphics.Color) {
+    // 计算该状态单词占总词数的百分比
+    val percent = if (total > 0) (count * 100f / total).toInt() else 0
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(10.dp).height(10.dp).background(color))
         Spacer(Modifier.width(8.dp))
         Text(label, Modifier.weight(1f))
-        Text("$count", fontWeight = FontWeight.Medium)
+        Text("$count（$percent%）", fontWeight = FontWeight.Medium)
     }
 }
