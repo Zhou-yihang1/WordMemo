@@ -78,6 +78,15 @@ fun WordListScreen(
             )
             Spacer(Modifier.height(12.dp))
 
+            // 搜索结果计数：有搜索词时显示匹配数，否则显示总数
+            Text(
+                if (uiState.query.isBlank()) "共 ${uiState.items.size} 个单词"
+                else "找到 ${uiState.items.size} 个匹配单词",
+                style = MaterialTheme.typography.bodySmall,
+                color = Gray50
+            )
+            Spacer(Modifier.height(8.dp))
+
             when {
                 uiState.isLoading -> LoadingView()
                 uiState.items.isEmpty() -> EmptyView(
