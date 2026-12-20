@@ -88,6 +88,12 @@ fun StudyScreen(
                     Text("本次学习完成", style = MaterialTheme.typography.titleLarge)
                     Spacer(Modifier.height(8.dp))
                     Text("共学习 ${state.answeredCount} 个单词")
+                    // 统计本次学习用时，按分秒展示
+                    Spacer(Modifier.height(8.dp))
+                    val elapsedSec = ((System.currentTimeMillis() - state.startTimeMs) / 1000).toInt()
+                    val durationText = if (elapsedSec >= 60) "${elapsedSec / 60} 分 ${elapsedSec % 60} 秒"
+                    else "$elapsedSec 秒"
+                    Text("用时 $durationText")
                     Spacer(Modifier.height(24.dp))
                     Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
                         Text("返回首页")

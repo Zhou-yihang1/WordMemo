@@ -18,7 +18,8 @@ data class StudyUiState(
     val currentIndex: Int = 0,
     val frontShown: Boolean = true,
     val answeredCount: Int = 0,
-    val finished: Boolean = false
+    val finished: Boolean = false,
+    val startTimeMs: Long = 0L
 )
 
 class StudyViewModel(
@@ -37,7 +38,8 @@ class StudyViewModel(
             _state.value = StudyUiState(
                 isLoading = false,
                 session = session,
-                finished = session.cards.isEmpty()
+                finished = session.cards.isEmpty(),
+                startTimeMs = System.currentTimeMillis()
             )
         }
     }
