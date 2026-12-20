@@ -57,6 +57,15 @@ fun StatsScreen(viewModel: StatsViewModel) {
         val learningCount = state.statusCounts
             .firstOrNull { it.status == WordProgressEntity.STATUS_LEARNING }?.count ?: 0
 
+        // 连续学习天数：今天有记录就从今天算，否则从昨天开始（今天还没学不算断签）
+        var streak = 0
+        var streakBucket = if ((countByBucket[todayBucket] ?: 0) > 0) todayBucket
+        else todayBucket - 1
+        while ((countByBucket[streakBucket] ?: 0) > 0) {
+            streak++
+            streakBucket--
+        }
+
         Column(
             Modifier
                 .padding(padding)
@@ -71,6 +80,8 @@ fun StatsScreen(viewModel: StatsViewModel) {
                     DistributionRow("新词", newCount, state.totalWords, Gray50)
                     DistributionRow("学习中", learningCount, state.totalWords, Orange40)
                     DistributionRow("已掌握", state.masteredCount, state.totalWords, Green40)
+                    Spacer(Modifier.height(4.dp))
+                    Text("连续学习 $streak 天", fontWeight = FontWeight.Bold)
                 }
             }
 
