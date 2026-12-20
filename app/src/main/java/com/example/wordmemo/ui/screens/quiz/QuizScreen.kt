@@ -142,6 +142,14 @@ fun QuizScreen(
                         }
 
                         if (state.answered) {
+                            // 答题后给出文字反馈，答错时同时提示正确答案
+                            val isCorrect = state.selectedAnswer == question.correctAnswer
+                            Text(
+                                if (isCorrect) "回答正确！"
+                                else "回答错误，正确答案是：${question.correctAnswer}",
+                                color = if (isCorrect) Green40 else Red40,
+                                fontWeight = FontWeight.Bold
+                            )
                             Button(
                                 onClick = { viewModel.next() },
                                 modifier = Modifier.fillMaxWidth().height(52.dp)
