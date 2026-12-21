@@ -2,6 +2,7 @@ package com.example.wordmemo.di
 
 import android.content.Context
 import com.example.wordmemo.data.local.AppDatabase
+import com.example.wordmemo.data.repository.QuoteRepository
 import com.example.wordmemo.data.repository.SettingsRepository
 import com.example.wordmemo.data.repository.WordRepository
 
@@ -21,4 +22,6 @@ class AppContainer(context: Context) {
     )
 
     val settingsRepository: SettingsRepository = SettingsRepository(context.applicationContext)
+
+    val quoteRepository: QuoteRepository = QuoteRepository(database.savedQuoteDao())
 }

@@ -8,8 +8,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.wordmemo.di.WordMemoViewModelFactory
+import com.example.wordmemo.ui.screens.dailyquote.DailyQuoteScreen
+import com.example.wordmemo.ui.screens.dailyquote.DailyQuoteViewModel
 import com.example.wordmemo.ui.screens.detail.DetailScreen
 import com.example.wordmemo.ui.screens.detail.DetailViewModel
+import com.example.wordmemo.ui.screens.history.HistoryScreen
+import com.example.wordmemo.ui.screens.history.HistoryViewModel
 import com.example.wordmemo.ui.screens.home.HomeScreen
 import com.example.wordmemo.ui.screens.home.HomeViewModel
 import com.example.wordmemo.ui.screens.import_.ImportScreen
@@ -37,7 +41,9 @@ fun WordMemoNavHost(
             HomeScreen(
                 viewModel = homeViewModel,
                 onNavigateToStudy = { navController.navigate(Routes.STUDY) },
-                onNavigateToQuiz = { navController.navigate(Routes.QUIZ) }
+                onNavigateToQuiz = { navController.navigate(Routes.QUIZ) },
+                onNavigateToDailyQuote = { navController.navigate(Routes.DAILY_QUOTE) },
+                onNavigateToHistory = { navController.navigate(Routes.HISTORY) }
             )
         }
 
@@ -75,6 +81,22 @@ fun WordMemoNavHost(
             val importViewModel: ImportViewModel = viewModel(factory = factory)
             ImportScreen(
                 viewModel = importViewModel,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Routes.DAILY_QUOTE) {
+            val dailyQuoteViewModel: DailyQuoteViewModel = viewModel(factory = factory)
+            DailyQuoteScreen(
+                viewModel = dailyQuoteViewModel,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Routes.HISTORY) {
+            val historyViewModel: HistoryViewModel = viewModel(factory = factory)
+            HistoryScreen(
+                viewModel = historyViewModel,
                 onBack = { navController.popBackStack() }
             )
         }

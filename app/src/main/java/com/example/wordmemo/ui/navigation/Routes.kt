@@ -8,6 +8,8 @@ object Routes {
     const val STUDY = "study"
     const val QUIZ = "quiz"
     const val IMPORT = "import"
+    const val DAILY_QUOTE = "daily_quote"
+    const val HISTORY = "history"
 
     private const val DETAIL_BASE = "detail"
     const val DETAIL = "$DETAIL_BASE/{wordId}"

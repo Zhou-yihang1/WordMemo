@@ -11,6 +11,7 @@ import com.example.wordmemo.data.local.entity.WordProgressEntity
 import com.example.wordmemo.data.local.entity.WordWithProgress
 import com.example.wordmemo.data.local.entity.StatusCount
 import com.example.wordmemo.data.local.entity.DailyCount
+import com.example.wordmemo.data.local.entity.ReviewLogView
 import com.example.wordmemo.util.CsvParser
 import kotlinx.coroutines.flow.Flow
 import kotlin.math.min
@@ -62,6 +63,10 @@ class WordRepository(
 
     fun observeDailyCounts(since: Long, dayMillis: Long): Flow<List<DailyCount>> =
         reviewLogDao.observeDailyCounts(since, dayMillis)
+
+    /** 学习记录页：带单词文本的复习历史 */
+    fun observeReviewHistory(limit: Int = 200): Flow<List<ReviewLogView>> =
+        reviewLogDao.observeLogViews(limit)
 
     suspend fun countWords(): Int = wordDao.countWords()
 

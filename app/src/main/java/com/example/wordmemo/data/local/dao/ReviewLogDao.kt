@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.Query
 import com.example.wordmemo.data.local.entity.DailyCount
 import com.example.wordmemo.data.local.entity.ReviewLogEntity
+import com.example.wordmemo.data.local.entity.ReviewLogView
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -24,6 +25,19 @@ interface ReviewLogDao {
 
     @Query("SELECT * FROM review_logs ORDER BY reviewed_at DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<ReviewLogEntity>>
+
+    /** 关联单词表，返回带单词文本的复习记录，用于学习记录页 */
+    @Query(
+        """
+        SELECT w.word AS word, l.rating AS rating,
+               l.reviewed_at AS reviewed_at, l.is_new_word AS is_new_word
+        FROM review_logs l
+        INNER JOIN words w ON w.id = l.word_id
+        ORDER BY l.reviewed_at DESC
+        LIMIT :limit
+        """
+    )
+    fun observeLogViews(limit: Int): Flow<List<ReviewLogView>>
 
     @Query(
         """

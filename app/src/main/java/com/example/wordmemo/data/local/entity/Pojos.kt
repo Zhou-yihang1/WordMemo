@@ -20,3 +20,11 @@ data class DailyCount(
     @ColumnInfo(name = "day_bucket") val dayBucket: Long,
     @ColumnInfo(name = "count") val count: Int
 )
+
+/** 复习日志关联单词文本，用于学习记录页展示 */
+data class ReviewLogView(
+    @ColumnInfo(name = "word") val word: String,
+    @ColumnInfo(name = "rating") val rating: Int,
+    @ColumnInfo(name = "reviewed_at") val reviewedAt: Long,
+    @ColumnInfo(name = "is_new_word") val isNewWord: Boolean
+)

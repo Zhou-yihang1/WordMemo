@@ -43,7 +43,8 @@ class MainActivity : ComponentActivity() {
         val app = application as WordMemoApp
         val factory = WordMemoViewModelFactory(
             wordRepository = app.container.wordRepository,
-            settingsRepository = app.container.settingsRepository
+            settingsRepository = app.container.settingsRepository,
+            quoteRepository = app.container.quoteRepository
         )
 
         setContent {

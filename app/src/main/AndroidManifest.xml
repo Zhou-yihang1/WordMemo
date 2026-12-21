@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- 联网：每日一句模块通过 HTTPS 从网络获取句子 -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- 学习提醒通知（Android 13+ 为运行时权限） -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- 开机后重新调度定时提醒 -->
